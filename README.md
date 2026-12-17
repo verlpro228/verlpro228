@@ -7,6 +7,8 @@
 [![Blog](https://img.shields.io/badge/Blog-velpro.xyz-0f172a?style=for-the-badge)](https://velpro.xyz)
 [![GitHub](https://img.shields.io/badge/GitHub-verlpro228-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/verlpro228)
 
+<img src="https://raw.githubusercontent.com/verlpro228/verlpro228/output/snake.svg" alt="Snake animation" />
+
 </div>
 
 ---
