@@ -1,10 +1,8 @@
 <div align="center">
 
-# Velpro
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=220&section=header&text=Velpro&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Frontend%20Engineer%20%C2%B7%20AI%20Application%20Builder%20%C2%B7%20AI%20Full-Stack&descAlignY=58&descSize=18" width="100%" />
 
-**Frontend Engineer → AI Application Builder → AI Full-Stack**
-
-从一座页面，到一套系统，再到一个会思考的应用
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=24&pause=1000&color=38BDF8&center=true&vCenter=true&width=640&lines=Frontend+Engineer+%E2%86%92+AI+Application+Builder+%E2%86%92+AI+Full-Stack;Vue+3+%C2%B7+TypeScript+%C2%B7+FastAPI+%C2%B7+LangGraph+%C2%B7+Milvus;From+Pixel+to+Model%2C+Everything+in+One+Chain" alt="Typing SVG" />
 
 [![Blog](https://img.shields.io/badge/Blog-velpro.xyz-0f172a?style=for-the-badge)](https://velpro.xyz)
 [![GitHub](https://img.shields.io/badge/GitHub-verlpro228-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/verlpro228)
@@ -75,3 +73,9 @@
 
 - Blog：<https://velpro.xyz>
 - GitHub：[@verlpro228](https://github.com/verlpro228)
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=120&section=footer" width="100%" />
+
+</div>
