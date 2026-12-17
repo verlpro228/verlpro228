@@ -104,6 +104,11 @@
 | 工程 | Docker · Nginx · Git |
 
 ---
+<div align="center">
+
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=verlpro228&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github) ![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=verlpro228&layout=compact&theme=tokyonight&hide_border=true)
+
+</div>
 
 ## 联系我
 
