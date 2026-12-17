@@ -57,6 +57,7 @@
 零后端依赖的在线简历工具：实时编辑预览、6 套模板一键切换、PDF 导出、JSON 备份。
 
 ---
+<img src="https://raw.githubusercontent.com/verlpro228/verlpro228/output/snake.svg" alt="Snake animation" />
 
 ## GitHub 统计
 
