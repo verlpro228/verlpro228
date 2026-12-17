@@ -60,6 +60,7 @@
 
 - Blog：<https://velpro.xyz>
 - GitHub：[@verlpro228](https://github.com/verlpro228)
+- Email：<k2280406@163.com>
 
 <div align="center">
 
