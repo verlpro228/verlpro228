@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="assets/header.svg" width="100%" alt="Velpro — Frontend → AI Application → AI Full-Stack. Frontend Engineer · Vue 3 / TypeScript / Vite. AI application builder · FastAPI / RAG / LangGraph / Milvus." />
+  <a href="https://velpro.xyz" title="Visit Velpro's website · velpro.xyz">
+    <img src="assets/header.svg" width="100%" alt="Velpro — Frontend → AI Application → AI Full-Stack. Frontend Engineer · Vue 3 / TypeScript / Vite. AI application builder · FastAPI / RAG / LangGraph / Milvus. Click to visit velpro.xyz." />
+  </a>
 </p>
 
 <p align="center">
