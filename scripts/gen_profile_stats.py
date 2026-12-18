@@ -34,28 +34,30 @@ MONO = "'DejaVu Sans Mono',Consolas,monospace"
 BG = "#1c2128"
 CARD = "#2d333b"
 BORDER = "#444c56"
-TEXT = "#adbac7"
-MUTED = "#768390"
+TEXT = "#cdd9e5"
+MUTED = "#8b949e"
 GRID = "#373e47"
 ACCENT = "#38bdf8"
-ACCENT2 = "#818cf8"
-ACCENT3 = "#c084fc"
+ACCENT2 = "#6366f1"
+ACCENT3 = "#a78bfa"
+
+ICONS = json.loads((ROOT / "assets" / "icons.json").read_text(encoding="utf-8"))
 
 LANG_COLORS = {
-    "Vue": "#42b883", "Python": "#fbbf24", "C#": "#a78bfa",
-    "JavaScript": "#f7df1e", "TypeScript": "#3178c6", "HTML": "#cb6c4e",
-    "CSS": "#268bd2", "Go": "#268b9b", "C++": "#6c71c4",
+    "Vue": "#34d399", "Python": "#4f9cf9", "C#": "#b388ff",
+    "JavaScript": "#facc15", "TypeScript": "#3178c6", "HTML": "#e06c4e",
+    "CSS": "#3b9fe0", "Go": "#2bb5a7", "C++": "#8b7cf0",
 }
 
 TAGLINE = "Frontend → AI Application → AI Full-Stack"
 CHAR_W = 8.4
 BADGES = [
-    ("Vue", "V", "#42b883", 64),
-    ("React", "R", "#61dafb", 72),
+    ("Vue", "V", "#2f9e6f", 64),
+    ("React", "R", "#087ea4", 72),
     ("TypeScript", "TS", "#3178c6", 108),
-    ("Python", "Py", "#fbbf24", 88),
-    ("FastAPI", "F", "#34d399", 100),
-    ("Node.js", "N", "#8cc84b", 88),
+    ("Python", "Py", "#3776ab", 88),
+    ("FastAPI", "F", "#009688", 100),
+    ("Node.js", "N", "#339933", 88),
     ("Docker", "D", "#2496ed", 84),
 ]
 SKILLS = [("Frontend", 5), ("Backend", 4), ("AI / ML", 5), ("Data", 3), ("DevOps", 3), ("Mobile", 2)]
@@ -176,17 +178,17 @@ def build_svg(languages, per_month, total_commits, active_days):
 
     defs = f"""<defs>
 <linearGradient id="gTrend" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0%" stop-color="{ACCENT}" stop-opacity=".34"/>
+<stop offset="0%" stop-color="{ACCENT}" stop-opacity=".48"/>
 <stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/>
 </linearGradient>
 <linearGradient id="gLine" x1="0" y1="0" x2="1" y2="0">
 <stop offset="0%" stop-color="{ACCENT}"/><stop offset="100%" stop-color="{ACCENT3}"/>
 </linearGradient>
 <linearGradient id="gBar" x1="0" y1="1" x2="0" y2="0">
-<stop offset="0%" stop-color="{ACCENT}"/><stop offset="100%" stop-color="{ACCENT2}"/>
+<stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="{ACCENT}"/>
 </linearGradient>
 <linearGradient id="gRadar" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0%" stop-color="{ACCENT}" stop-opacity=".42"/><stop offset="100%" stop-color="{ACCENT3}" stop-opacity=".12"/>
+<stop offset="0%" stop-color="{ACCENT}" stop-opacity=".58"/><stop offset="100%" stop-color="{ACCENT3}" stop-opacity=".26"/>
 </linearGradient>
 <radialGradient id="gGlow"><stop offset="0%" stop-color="{ACCENT}" stop-opacity=".55"/><stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient>
 <linearGradient id="gSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="{ACCENT}" stop-opacity="0"/><stop offset="50%" stop-color="{ACCENT}" stop-opacity=".12"/><stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient>
@@ -254,9 +256,17 @@ def build_svg(languages, per_month, total_commits, active_days):
     for i, (label, mark, color, width) in enumerate(BADGES):
         p.append(f'<g class="icon" style="animation-name:pop{i}">')
         p.append(f'<rect x="{badge_x+0.5:.1f}" y="125.5" width="{width}" height="28" rx="7" fill="{CARD}" stroke="{BORDER}"/>')
-        p.append(f'<rect x="{badge_x+7:.1f}" y="130" width="18" height="18" rx="4" fill="{color}"/>')
-        p.append(text(badge_x + 16, 143, mark, 9.5, BG, weight=700, anchor="middle"))
-        p.append(text(badge_x + 32, 143, label, 11))
+        p.append(f'<rect x="{badge_x+7:.1f}" y="129" width="20" height="20" rx="5" fill="{color}"/>')
+        icon = ICONS.get(label)
+        if icon:
+            scale = 13.0 / 24.0
+            ox = badge_x + 7 + (20 - 13) / 2
+            oy = 129 + (20 - 13) / 2
+            p.append(f'<g transform="translate({ox:.2f}, {oy:.2f}) scale({scale:.4f})">'
+                     f'<path d="{icon["path"]}" fill="#ffffff"/></g>')
+        else:
+            p.append(text(badge_x + 17, 143, mark, 10, "#ffffff", weight=700, anchor="middle"))
+        p.append(text(badge_x + 34, 143.5, label, 11.5))
         p.append("</g>")
         badge_x += width + 11
 
