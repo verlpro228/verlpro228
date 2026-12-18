@@ -7,10 +7,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/languages.svg?v=2" alt="Primary Languages — by repository count: Vue 4, Python 3, C# 1, JavaScript 1 (9 repos)." />
-  <img src="assets/commits.svg?v=2" alt="Public Commit Trend — 180 commits · 53 active days, 2026.04.01–2026.12, monthly UTC." />
-  <img src="assets/activity.svg?v=2" alt="Monthly Activity — commits per month over 9 months, peak 49 commits in 2026.09, 180 total." />
-  <img src="assets/radar.svg?v=2" alt="Skill Radar — self-rated core capabilities across Frontend, Backend, AI/ML, Data, DevOps and Mobile." />
+  <img src="assets/languages.svg?v=3" alt="Primary Languages — by repository count: Vue 4, Python 3, C# 1, JavaScript 1 (9 repos)." />
+  <img src="assets/commits.svg?v=3" alt="Public Commit Trend — 180 commits · 53 active days, 2026.04.01–2026.12, monthly UTC." />
+  <img src="assets/activity.svg?v=3" alt="Monthly Activity — commits per month over 9 months, peak 49 commits in 2026.09, 180 total." />
+  <img src="assets/radar.svg?v=3" alt="Skill Radar — self-rated core capabilities across Frontend, Backend, AI/ML, Data, DevOps and Mobile." />
 </p>
 
 - **Open-source enthusiast**
