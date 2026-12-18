@@ -63,6 +63,7 @@ SKILLS = [("Frontend", 5), ("Backend", 4), ("AI / ML", 5), ("Data", 3), ("DevOps
 
 ANIM_BASE = ("animation-duration:12s;animation-iteration-count:infinite;"
              "animation-fill-mode:both;animation-timing-function:linear")
+CARD_PAD = 8  # transparent padding baked into each card SVG for uniform grid gaps
 
 
 def gh(path: str):
@@ -250,12 +251,13 @@ def build_languages(languages):
         pct = 100.0 * count / total_repos
         ring_specs.append((pct, 8.0 + len(ring_specs) * 3.0))
 
-    w, h = 392, 183
+    w, h = 392 + 2 * CARD_PAD, 183 + 2 * CARD_PAD
     desc = "Animated donut chart by repository count: " + ", ".join(f"{n} {c}" for n, c in lang_items)
     p = open_svg(w, h, "Primary Languages", desc)
     p.append(f'<defs><radialGradient id="gGlow"><stop offset="0%" stop-color="{ACCENT}" stop-opacity=".55"/>'
              f'<stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient></defs>')
     p.append("<style>" + css_languages(ring_specs) + "</style>")
+    p.append(f'<g transform="translate({CARD_PAD},{CARD_PAD})">')
     p.append(f'<rect x="0.5" y="0.5" width="391" height="182" rx="12" fill="{CARD}" stroke="{BORDER}"/>')
     p.append(text(18, 27.5, "Primary Languages", 14, weight=650))
     p.append(text(373, 27.5, f"{total_repos} repos", 11, MUTED, anchor="end", mono=True))
@@ -282,7 +284,7 @@ def build_languages(languages):
         p.append(text(192, ly, name, 11))
         p.append(text(373, ly, count, 11, MUTED, anchor="end"))
     p.append(text(18, 171.5, f"{len(lang_items)} labeled · Snapshot {SNAPSHOT}", 9, MUTED))
-    p.append("</svg>")
+    p.append("</g></svg>")
     return "\n".join(p)
 
 
@@ -318,7 +320,7 @@ def build_commits(per_month, total_commits, active_days):
 
     date_from = f"{keys_all[0][:4]}.{keys_all[0][5:]}.01" if keys_all else "—"
     date_to = f"{keys_all[-1][:4]}.{keys_all[-1][5:]}" if keys_all else "—"
-    w, h = 392, 183
+    w, h = 392 + 2 * CARD_PAD, 183 + 2 * CARD_PAD
     p = open_svg(w, h, "Public Commit Trend",
                  f"Animated line chart: {total_commits} commits over {active_days} active days, {date_from} to {date_to}.")
     p.append(f"""<defs>
@@ -333,6 +335,7 @@ def build_commits(per_month, total_commits, active_days):
 <linearGradient id="gSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="{ACCENT}" stop-opacity="0"/><stop offset="50%" stop-color="{ACCENT}" stop-opacity=".12"/><stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient>
 </defs>""")
     p.append("<style>" + css_commits(path_len) + "</style>")
+    p.append(f'<g transform="translate({CARD_PAD},{CARD_PAD})">')
     p.append(f'<rect x="0.5" y="0.5" width="391" height="182" rx="12" fill="{CARD}" stroke="{BORDER}"/>')
     p.append(text(18, 27.5, "Public Commit Trend", 14, weight=650))
     p.append(text(373, 27.5, f"{total_commits} commits · {active_days} active days", 10, MUTED, anchor="end"))
@@ -362,7 +365,7 @@ def build_commits(per_month, total_commits, active_days):
             anchor = "start" if i == 0 else "end" if i == len(months)-1 else "middle"
             p.append(text(x, 163.5, key[5:], 8.5, MUTED, anchor=anchor, mono=True))
     p.append(text(18, 171.5, "Owned public non-fork repos · Default branch · Committer UTC", 8, MUTED))
-    p.append("</svg>")
+    p.append("</g></svg>")
     return "\n".join(p)
 
 
@@ -383,13 +386,14 @@ def build_activity(per_month, total_commits):
     bar_peak = max(bar_values) if bar_values else 1
     bar_count = len(bar_values)
 
-    w, h = 392, 187
+    w, h = 392 + 2 * CARD_PAD, 187 + 2 * CARD_PAD
     p = open_svg(w, h, "Monthly Activity",
                  f"Animated bar chart: commits per month over {len(months)} months, peak {bar_peak}, {total_commits} total.")
     p.append(f'<defs><linearGradient id="gBar" x1="0" y1="1" x2="0" y2="0">'
              f'<stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="{ACCENT}"/>'
              f'</linearGradient></defs>')
     p.append("<style>" + css_activity(bar_count) + "</style>")
+    p.append(f'<g transform="translate({CARD_PAD},{CARD_PAD})">')
     p.append(f'<rect x="0.5" y="0.5" width="391" height="186" rx="12" fill="{CARD}" stroke="{BORDER}"/>')
     p.append(text(18, 27.5, "Monthly Activity", 14, weight=650))
     p.append(text(373, 27.5, f"{len(months)} months", 11, MUTED, anchor="end", mono=True))
@@ -409,7 +413,7 @@ def build_activity(per_month, total_commits):
             p.append(text(x + bw/2, y - 5, v, 9, TEXT, anchor="middle", mono=True))
         p.append(text(x + bw/2, 169.5, months[i][5:], 8.5, MUTED, anchor="middle", mono=True))
     p.append(text(18, 181.5, f"Peak {bar_peak} commits · {total_commits} total", 9, MUTED))
-    p.append("</svg>")
+    p.append("</g></svg>")
     return "\n".join(p)
 
 
@@ -424,12 +428,13 @@ def css_radar():
 
 
 def build_radar():
-    w, h = 392, 187
+    w, h = 392 + 2 * CARD_PAD, 187 + 2 * CARD_PAD
     p = open_svg(w, h, "Skill Radar", "Animated radar chart: self-rated core capabilities across six dimensions.")
     p.append(f'<defs><linearGradient id="gRadar" x1="0" y1="0" x2="1" y2="1">'
              f'<stop offset="0%" stop-color="{ACCENT}" stop-opacity=".58"/>'
              f'<stop offset="100%" stop-color="{ACCENT3}" stop-opacity=".26"/></linearGradient></defs>')
     p.append("<style>" + css_radar() + "</style>")
+    p.append(f'<g transform="translate({CARD_PAD},{CARD_PAD})">')
     p.append(f'<rect x="0.5" y="0.5" width="391" height="186" rx="12" fill="{CARD}" stroke="{BORDER}"/>')
     p.append(text(18, 27.5, "Skill Radar", 14, weight=650))
     p.append(text(373, 27.5, f"{len(SKILLS)} dimensions", 11, MUTED, anchor="end", mono=True))
@@ -469,7 +474,7 @@ def build_radar():
         anchor = "start" if ca > 0.3 else "end" if ca < -0.3 else "middle"
         dy = 3 if abs(sa) < 0.4 else (9 if sa > 0 else -4)
         p.append(text(lx, ly + dy, label, 9, MUTED, anchor=anchor))
-    p.append("</svg>")
+    p.append("</g></svg>")
     return "\n".join(p)
 
 

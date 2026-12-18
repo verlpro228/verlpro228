@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="392" height="187" viewBox="0 0 392 187" role="img" aria-labelledby="ttl dsc">
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="203" viewBox="0 0 408 203" role="img" aria-labelledby="ttl dsc">
 <title id="ttl">Monthly Activity</title>
 <desc id="dsc">Animated bar chart: commits per month over 9 months, peak 49, 180 total.</desc>
 <defs><linearGradient id="gBar" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
@@ -16,6 +16,7 @@
 @keyframes bar7{0%,19.2000%{transform:scaleY(0)}29.2000%,96%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 @keyframes bar8{0%,20.8000%{transform:scaleY(0)}30.8000%,96%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 @media(prefers-reduced-motion:reduce){.bar{animation:none!important}}</style>
+<g transform="translate(8,8)">
 <rect x="0.5" y="0.5" width="391" height="186" rx="12" fill="#2d333b" stroke="#444c56"/>
 <text x="18" y="27.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="14" fill="#cdd9e5" font-weight="650" text-anchor="start">Monthly Activity</text>
 <text x="373" y="27.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="11" fill="#8b949e" text-anchor="end">9 months</text>
@@ -46,4 +47,4 @@
 <text x="356.0555555555555" y="82.64285714285714" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">36</text>
 <text x="356.0555555555555" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">12</text>
 <text x="18" y="181.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="start">Peak 49 commits · 180 total</text>
-</svg>
+</g></svg>
