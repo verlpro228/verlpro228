@@ -31,7 +31,7 @@ FONT = "Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Ari
 MONO = "'DejaVu Sans Mono',Consolas,monospace"
 
 # --- dark palette (aligned with GitHub dark-dimmed surface) -----------------
-BG = "#1c2128"
+BG = "#22272e"  # GitHub dark-dimmed canvas; also the self-contained panel base
 CARD = "#2d333b"
 BORDER = "#444c56"
 TEXT = "#cdd9e5"
@@ -240,8 +240,9 @@ def build_svg(languages, per_month, total_commits, active_days):
     p.append(f'<desc id="dsc">Animated dark profile card with language distribution, commit trend, monthly activity and skill radar. Snapshot {SNAPSHOT}.</desc>')
     p.append(defs)
     p.append("<style>" + css + "</style>")
-    # No full-canvas background: let the SVG sit transparently on GitHub's
-    # own dark surface so it blends in instead of forming a mismatched block.
+    # Self-contained rounded panel in GitHub's dark-dimmed canvas colour:
+    # seamless on dark-dimmed, and a readable dark card on light theme.
+    p.append(f'<rect width="800" height="562" rx="14" fill="{BG}"/>')
 
     # --- header -------------------------------------------------------------
     p.append(text(0, 31, "Velpro", 25, weight=700))
