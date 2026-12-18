@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="187" viewBox="0 0 392 187" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Skill Radar</title>
+<desc id="dsc">Animated radar chart: self-rated core capabilities across six dimensions.</desc>
+<defs><linearGradient id="gRadar" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity=".58"/><stop offset="100%" stop-color="#a78bfa" stop-opacity=".26"/></linearGradient></defs>
+<style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif;fill:#cdd9e5}
+.muted{fill:#8b949e}
+.mono,.letter{font-family:'DejaVu Sans Mono',Consolas,monospace}
+.radar{transform-box:fill-box;transform-origin:center;animation-duration:12s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:linear}
+@keyframes radarIn{0%,8%{transform:scale(0);opacity:0}24%,96%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.radar{animation:none!important}}</style>
+<rect x="0.5" y="0.5" width="391" height="186" rx="12" fill="#2d333b" stroke="#444c56"/>
+<text x="18" y="27.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="14" fill="#cdd9e5" font-weight="650" text-anchor="start">Skill Radar</text>
+<text x="373" y="27.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="11" fill="#8b949e" text-anchor="end">6 dimensions</text>
+<text x="18" y="45.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="10" fill="#8b949e" text-anchor="start">Self-rated core capabilities</text>
+<polygon points="196.00,92.67 209.28,100.33 209.28,115.67 196.00,123.33 182.72,115.67 182.72,100.33" fill="none" stroke="#373e47" stroke-width="1"/>
+<polygon points="196.00,77.33 222.56,92.67 222.56,123.33 196.00,138.67 169.44,123.33 169.44,92.67" fill="none" stroke="#373e47" stroke-width="1"/>
+<polygon points="196.00,62.00 235.84,85.00 235.84,131.00 196.00,154.00 156.16,131.00 156.16,85.00" fill="none" stroke="#373e47" stroke-width="1"/>
+<line x1="196.0" y1="108.0" x2="196.00" y2="62.00" stroke="#373e47" stroke-width="1"/>
+<line x1="196.0" y1="108.0" x2="235.84" y2="85.00" stroke="#373e47" stroke-width="1"/>
+<line x1="196.0" y1="108.0" x2="235.84" y2="131.00" stroke="#373e47" stroke-width="1"/>
+<line x1="196.0" y1="108.0" x2="196.00" y2="154.00" stroke="#373e47" stroke-width="1"/>
+<line x1="196.0" y1="108.0" x2="156.16" y2="131.00" stroke="#373e47" stroke-width="1"/>
+<line x1="196.0" y1="108.0" x2="156.16" y2="85.00" stroke="#373e47" stroke-width="1"/>
+<g class="radar" style="animation-name:radarIn">
+<path d="M196.00,62.00 L227.87,89.60 L235.84,131.00 L196.00,135.60 L172.10,121.80 L180.07,98.80 Z" fill="url(#gRadar)" stroke="#38bdf8" stroke-width="1.8"/>
+<circle cx="196.00" cy="62.00" r="2.8" fill="#a78bfa"/>
+<circle cx="227.87" cy="89.60" r="2.8" fill="#a78bfa"/>
+<circle cx="235.84" cy="131.00" r="2.8" fill="#a78bfa"/>
+<circle cx="196.00" cy="135.60" r="2.8" fill="#a78bfa"/>
+<circle cx="172.10" cy="121.80" r="2.8" fill="#a78bfa"/>
+<circle cx="180.07" cy="98.80" r="2.8" fill="#a78bfa"/>
+</g>
+<text x="196.0" y="42.0" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="middle">Frontend</text>
+<text x="249.69357503463522" y="73.0" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="start">Backend</text>
+<text x="249.69357503463522" y="148.0" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="start">AI / ML</text>
+<text x="196.0" y="179.0" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="middle">Data</text>
+<text x="142.30642496536478" y="148.0" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="end">DevOps</text>
+<text x="142.3064249653648" y="73.0" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="end">Mobile</text>
+</svg>

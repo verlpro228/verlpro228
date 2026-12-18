@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="187" viewBox="0 0 392 187" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Monthly Activity</title>
+<desc id="dsc">Animated bar chart: commits per month over 9 months, peak 49, 180 total.</desc>
+<defs><linearGradient id="gBar" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+<style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif;fill:#cdd9e5}
+.muted{fill:#8b949e}
+.mono,.letter{font-family:'DejaVu Sans Mono',Consolas,monospace}
+.bar{transform-box:fill-box;transform-origin:center bottom;animation-duration:12s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:linear}
+@keyframes bar0{0%,8.0000%{transform:scaleY(0)}18.0000%,96%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes bar1{0%,9.6000%{transform:scaleY(0)}19.6000%,96%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes bar2{0%,11.2000%{transform:scaleY(0)}21.2000%,96%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes bar3{0%,12.8000%{transform:scaleY(0)}22.8000%,96%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes bar4{0%,14.4000%{transform:scaleY(0)}24.4000%,96%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes bar5{0%,16.0000%{transform:scaleY(0)}26.0000%,96%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes bar6{0%,17.6000%{transform:scaleY(0)}27.6000%,96%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes bar7{0%,19.2000%{transform:scaleY(0)}29.2000%,96%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes bar8{0%,20.8000%{transform:scaleY(0)}30.8000%,96%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bar{animation:none!important}}</style>
+<rect x="0.5" y="0.5" width="391" height="186" rx="12" fill="#2d333b" stroke="#444c56"/>
+<text x="18" y="27.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="14" fill="#cdd9e5" font-weight="650" text-anchor="start">Monthly Activity</text>
+<text x="373" y="27.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="11" fill="#8b949e" text-anchor="end">9 months</text>
+<text x="18" y="45.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="10" fill="#8b949e" text-anchor="start">Commits per month · UTC</text>
+<rect class="bar" x="41.20" y="111.79" width="23.49" height="42.71" rx="3" fill="url(#gBar)" style="animation-name:bar0"/>
+<text x="52.94444444444444" y="106.78571428571428" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">23</text>
+<text x="52.94444444444444" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">04</text>
+<rect class="bar" x="79.09" y="128.50" width="23.49" height="26.00" rx="3" fill="url(#gBar)" style="animation-name:bar1"/>
+<text x="90.83333333333333" y="123.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">14</text>
+<text x="90.83333333333333" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">05</text>
+<rect class="bar" x="116.98" y="152.50" width="23.49" height="2.00" rx="3" fill="url(#gBar)" style="animation-name:bar2"/>
+<text x="128.72222222222223" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">06</text>
+<rect class="bar" x="154.87" y="152.50" width="23.49" height="2.00" rx="3" fill="url(#gBar)" style="animation-name:bar3"/>
+<text x="166.6111111111111" y="147.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">1</text>
+<text x="166.6111111111111" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">07</text>
+<rect class="bar" x="192.75" y="152.50" width="23.49" height="2.00" rx="3" fill="url(#gBar)" style="animation-name:bar4"/>
+<text x="204.5" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">08</text>
+<rect class="bar" x="230.64" y="63.50" width="23.49" height="91.00" rx="3" fill="url(#gBar)" style="animation-name:bar5"/>
+<text x="242.38888888888886" y="58.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">49</text>
+<text x="242.38888888888886" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">09</text>
+<rect class="bar" x="268.53" y="82.07" width="23.49" height="72.43" rx="3" fill="url(#gBar)" style="animation-name:bar6"/>
+<text x="280.27777777777777" y="77.07142857142857" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">39</text>
+<text x="280.27777777777777" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">10</text>
+<rect class="bar" x="306.42" y="121.07" width="23.49" height="33.43" rx="3" fill="url(#gBar)" style="animation-name:bar7"/>
+<text x="318.1666666666666" y="116.07142857142857" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">18</text>
+<text x="318.1666666666666" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">11</text>
+<rect class="bar" x="344.31" y="87.64" width="23.49" height="66.86" rx="3" fill="url(#gBar)" style="animation-name:bar8"/>
+<text x="356.0555555555555" y="82.64285714285714" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">36</text>
+<text x="356.0555555555555" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">12</text>
+<text x="18" y="181.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="start">Peak 49 commits · 180 total</text>
+</svg>

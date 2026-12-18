@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate assets/profile-motion.svg — the animated dark-theme Profile card.
+"""Generate the animated Profile README cards as separate SVG files.
 
-Renders one self-contained SVG (800x562) with a 12s CSS animation loop:
-typewriter, cursor, badge pops, ring draw, line draw, bar rise and radar grow.
-Palette is a dark navy/sky theme; layout follows a 2x2 stat-card grid.
+Every section (header, badges, languages, commits, activity, radar) is its own
+self-contained, transparent SVG with its own CSS animation, so each can be
+edited or restyled independently without touching the others.
 """
 
 from __future__ import annotations
@@ -18,8 +18,8 @@ import urllib.request
 
 USER = "verlpro228"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets" / "profile-motion.svg"
-STATS_CACHE = ROOT / "assets" / "stats.json"
+OUT_DIR = ROOT / "assets"
+STATS_CACHE = OUT_DIR / "stats.json"
 API = "https://api.github.com"
 HEADERS = {"User-Agent": "velpro-profile-motion", "Accept": "application/vnd.github+json"}
 TOKEN = os.environ.get("GITHUB_TOKEN")
@@ -31,7 +31,6 @@ FONT = "Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Ari
 MONO = "'DejaVu Sans Mono',Consolas,monospace"
 
 # --- dark palette (aligned with GitHub dark-dimmed surface) -----------------
-BG = "#1c2128"
 CARD = "#2d333b"
 BORDER = "#444c56"
 TEXT = "#cdd9e5"
@@ -41,7 +40,7 @@ ACCENT = "#38bdf8"
 ACCENT2 = "#6366f1"
 ACCENT3 = "#a78bfa"
 
-ICONS = json.loads((ROOT / "assets" / "icons.json").read_text(encoding="utf-8"))
+ICONS = json.loads((OUT_DIR / "icons.json").read_text(encoding="utf-8"))
 
 LANG_COLORS = {
     "Vue": "#34d399", "Python": "#4f9cf9", "C#": "#b388ff",
@@ -62,6 +61,9 @@ BADGES = [
 ]
 SKILLS = [("Frontend", 5), ("Backend", 4), ("AI / ML", 5), ("Data", 3), ("DevOps", 3), ("Mobile", 2)]
 
+ANIM_BASE = ("animation-duration:12s;animation-iteration-count:infinite;"
+             "animation-fill-mode:both;animation-timing-function:linear")
+
 
 def gh(path: str):
     req = urllib.request.Request(API + path, headers=HEADERS)
@@ -80,6 +82,23 @@ def text(x, y, value, size=11, fill=TEXT, weight=0, anchor="start", mono=False, 
         f'<text x="{x}" y="{y}" font-family="{MONO if mono else FONT}" '
         f'font-size="{size}" fill="{fill}"{weight_attr} text-anchor="{anchor}"{space}>{esc(value)}</text>'
     )
+
+
+def open_svg(width, height, title, desc):
+    return [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="ttl dsc">',
+        f'<title id="ttl">{esc(title)}</title>',
+        f'<desc id="dsc">{esc(desc)}</desc>',
+    ]
+
+
+def base_style():
+    return [
+        "text{font-family:" + FONT + ";fill:" + TEXT + "}",
+        ".muted{fill:" + MUTED + "}",
+        ".mono,.letter{font-family:" + MONO + "}",
+    ]
 
 
 def load_cache():
@@ -117,167 +136,132 @@ def collect():
     return languages, per_month, len(dates), len(set(dates))
 
 
-def build_css(letters, badges, rings, bars, path_len):
-    """All keyframes. Rings = [(dash_pct, start_pct), ...], bars = count."""
-    r = []
-    r.append("text{font-family:" + FONT + ";fill:" + TEXT + "}")
-    r.append(".muted{fill:" + MUTED + "}")
-    r.append(".mono,.letter{font-family:" + MONO + "}")
-    r.append(".letter,.icon,.segment,.trend,.area,.enddot,.cursor,.ring,.bar,.radar{"
-             "animation-duration:12s;animation-iteration-count:infinite;"
-             "animation-fill-mode:both;animation-timing-function:linear}")
-    r.append(".icon,.segment,.bar,.radar,.pulse{transform-box:fill-box;transform-origin:center}")
-    r.append(".bar{transform-origin:center bottom}")
-
-    for i in range(letters):
-        t = 3.0 + i * 0.26
-        r.append(f"@keyframes type{i}{{0%,{t-0.1:.4f}%{{opacity:0}}{t:.4f}%,96%{{opacity:1}}100%{{opacity:0}}}}")
-
-    cx = letters * CHAR_W
-    r.append("@keyframes cursorMove{"
-             f"0%,2.9%{{transform:translateX(-{cx:.2f}px);opacity:.7;animation-timing-function:steps({letters},end)}}"
-             "14.5%,16%{transform:translateX(0);opacity:.7}"
-             "18%,22%{opacity:0}24%,28%{opacity:.7}30%,34%{opacity:0}36%,40%{opacity:.7}"
-             "42%,100%{transform:translateX(0);opacity:0}}")
-
-    for i in range(badges):
-        t = 16.0 + i * 1.6
-        r.append(f"@keyframes pop{i}{{0%,{t:.4f}%{{opacity:0;transform:translateY(10px) scale(.8)}}"
-                 f"{t+5:.4f}%,96%{{opacity:1;transform:none}}100%{{opacity:0}}}}")
-
-    for i, (dash, start) in enumerate(rings):
-        end = start + 10
-        r.append(f"@keyframes ring{i}{{0%,{start:.4f}%{{stroke-dasharray:0 100}}"
-                 f"{end:.4f}%,96%{{stroke-dasharray:{dash:.4f} {100-dash:.4f}}}"
-                 f"100%{{stroke-dasharray:0 100;opacity:0}}}}")
-
-    r.append(f"@keyframes draw{{0%,26%{{stroke-dashoffset:{path_len:.3f}}}"
-             f"40%,96%{{stroke-dashoffset:0}}100%{{stroke-dashoffset:0;opacity:0}}}}")
-    r.append("@keyframes areaFade{0%,26%{opacity:0}40%,96%{opacity:1}100%{opacity:0}}")
-    r.append("@keyframes dotFade{0%,38%{opacity:0}46%,96%{opacity:1}100%{opacity:0}}")
-
-    for i in range(bars):
-        t = 30.0 + i * 1.8
-        r.append(f"@keyframes bar{i}{{0%,{t:.4f}%{{transform:scaleY(0)}}"
-                 f"{t+10:.4f}%,96%{{transform:scaleY(1)}}100%{{transform:scaleY(1);opacity:0}}}}")
-
-    r.append("@keyframes radarIn{0%,36%{transform:scale(0);opacity:0}"
-             "50%,96%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}")
-    r.append("@keyframes pulse{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.4);opacity:1}}")
-    r.append("@keyframes sweep{0%{transform:translateX(-120px)}100%{transform:translateX(420px)}}")
-    r.append(".pulse{animation:pulse 2.4s ease-in-out infinite}")
-    r.append("@media(prefers-reduced-motion:reduce){"
-             ".letter,.icon,.segment,.trend,.area,.enddot,.cursor,.ring,.bar,.radar,.pulse{animation:none!important}"
-             ".cursor{opacity:0}}")
-    return "\n".join(r)
-
-
-def build_svg(languages, per_month, total_commits, active_days):
-    languages = collections.Counter(languages)
-    p = []
-
-    defs = f"""<defs>
-<linearGradient id="gTrend" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0%" stop-color="{ACCENT}" stop-opacity=".48"/>
-<stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/>
-</linearGradient>
-<linearGradient id="gLine" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0%" stop-color="{ACCENT}"/><stop offset="100%" stop-color="{ACCENT3}"/>
-</linearGradient>
-<linearGradient id="gBar" x1="0" y1="1" x2="0" y2="0">
-<stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="{ACCENT}"/>
-</linearGradient>
-<linearGradient id="gRadar" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0%" stop-color="{ACCENT}" stop-opacity=".58"/><stop offset="100%" stop-color="{ACCENT3}" stop-opacity=".26"/>
-</linearGradient>
-<radialGradient id="gGlow"><stop offset="0%" stop-color="{ACCENT}" stop-opacity=".55"/><stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient>
-<linearGradient id="gSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="{ACCENT}" stop-opacity="0"/><stop offset="50%" stop-color="{ACCENT}" stop-opacity=".12"/><stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient>
-</defs>"""
-
-    # --- language ring geometry (computed before CSS) -----------------------
-    total_repos = sum(languages.values())
-    lang_items = languages.most_common()
-    ring_specs = []
-    cumulative = 0.0
-    for _, count in lang_items:
-        pct = 100.0 * count / total_repos
-        ring_specs.append((pct, 20.0 + len(ring_specs) * 3.0))
-        cumulative += pct
-
-    # --- monthly bars geometry ---------------------------------------------
-    if per_month:
-        keys_all = sorted(per_month)
+def month_series(per_month):
+    keys_all = sorted(per_month) if per_month else []
+    months = []
+    if keys_all:
         y0, m0 = map(int, keys_all[0].split("-"))
         y1, m1 = map(int, keys_all[-1].split("-"))
-        months = []
         yr, mo = y0, m0
         while (yr, mo) <= (y1, m1):
             months.append(f"{yr:04d}-{mo:02d}")
             mo += 1
             if mo == 13:
                 yr, mo = yr + 1, 1
-    else:
-        months = []
-    bar_values = [int(per_month.get(k, 0)) for k in months]
-    bar_peak = max(bar_values) if bar_values else 1
-    bar_count = len(bar_values)
+    values = [int(per_month.get(k, 0)) for k in months]
+    return keys_all, months, values
 
-    # --- trend line geometry ------------------------------------------------
-    chart_x, chart_w, top, bottom = 450.0, 330.0, 228.0, 316.0
-    peak = bar_peak
-    points = []
-    for i, v in enumerate(bar_values):
-        x = chart_x + (i / max(len(bar_values) - 1, 1)) * chart_w
-        y = bottom - (v / peak) * (bottom - top)
-        points.append((x, y))
-    path_len = sum(math.hypot(points[i+1][0]-points[i][0], points[i+1][1]-points[i][1])
-                   for i in range(len(points)-1)) or 1.0
 
-    css = build_css(len(TAGLINE), len(BADGES), ring_specs, bar_count, path_len)
+# ============================== HEADER ======================================
+def css_header():
+    r = base_style()
+    r.append(f".letter,.cursor{{{ANIM_BASE}}}")
+    for i in range(len(TAGLINE)):
+        t = 3.0 + i * 0.26
+        r.append(f"@keyframes type{i}{{0%,{t-0.1:.4f}%{{opacity:0}}{t:.4f}%,96%{{opacity:1}}100%{{opacity:0}}}}")
+    cx = len(TAGLINE) * CHAR_W
+    r.append("@keyframes cursorMove{"
+             f"0%,2.9%{{transform:translateX(-{cx:.2f}px);opacity:.7;animation-timing-function:steps({len(TAGLINE)},end)}}"
+             "14.5%,16%{transform:translateX(0);opacity:.7}"
+             "18%,22%{opacity:0}24%,28%{opacity:.7}30%,34%{opacity:0}36%,40%{opacity:.7}"
+             "42%,100%{transform:translateX(0);opacity:0}}")
+    r.append("@media(prefers-reduced-motion:reduce){.letter,.cursor{animation:none!important}.cursor{opacity:0}}")
+    return "\n".join(r)
 
-    p.append('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="562" viewBox="0 0 800 562" role="img" aria-labelledby="ttl dsc">')
-    p.append('<title id="ttl">Velpro — Frontend to AI Full-Stack</title>')
-    p.append(f'<desc id="dsc">Animated dark profile card with language distribution, commit trend, monthly activity and skill radar. Snapshot {SNAPSHOT}.</desc>')
-    p.append(defs)
-    p.append("<style>" + css + "</style>")
-    # No full-canvas background: let the SVG sit transparently on GitHub's
-    # own surface so it blends in instead of forming a mismatched block.
 
-    # --- header -------------------------------------------------------------
+def build_header():
+    w, h = 800, 122
+    p = open_svg(w, h, "Velpro — Frontend to AI Full-Stack",
+                 "Animated header: Velpro, tagline Frontend → AI Application → AI Full-Stack, Frontend Engineer and AI application builder lines.")
+    p.append("<style>" + css_header() + "</style>")
     p.append(text(0, 31, "Velpro", 25, weight=700))
     p.append(text(798, 29, "velpro.xyz ↗", 12, ACCENT, anchor="end"))
     for i, ch in enumerate(TAGLINE):
-        p.append(f'<text class="letter" x="{i*CHAR_W:.2f}" y="58" font-size="14" xml:space="preserve" style="animation-name:type{i}">{esc(ch)}</text>')
-    p.append(f'<rect class="cursor" x="{len(TAGLINE)*CHAR_W:.2f}" y="43" width="2" height="18" fill="{ACCENT}" opacity=".7"/>')
+        p.append(f'<text class="letter" x="{i*CHAR_W:.2f}" y="58" font-size="14" '
+                 f'xml:space="preserve" style="animation-name:type{i}">{esc(ch)}</text>')
+    p.append(f'<rect class="cursor" x="{len(TAGLINE)*CHAR_W:.2f}" y="43" width="2" height="18" '
+             f'fill="{ACCENT}" opacity=".7"/>')
     p.append(text(0, 86, "Frontend Engineer · Vue 3 / TypeScript / Vite", 12.5))
     p.append(text(0, 108, "AI application builder · FastAPI / RAG / LangGraph / Milvus", 12.5))
+    p.append("</svg>")
+    return "\n".join(p)
 
+
+# ============================== BADGES ======================================
+def css_badges(count):
+    r = base_style()
+    r.append(f".icon{{transform-box:fill-box;transform-origin:center;{ANIM_BASE}}}")
+    for i in range(count):
+        t = 6.0 + i * 1.4
+        r.append(f"@keyframes pop{i}{{0%,{t:.4f}%{{opacity:0;transform:translateY(10px) scale(.8)}}"
+                 f"{t+5:.4f}%,96%{{opacity:1;transform:none}}100%{{opacity:0}}}}")
+    r.append("@media(prefers-reduced-motion:reduce){.icon{animation:none!important}}")
+    return "\n".join(r)
+
+
+def build_badges():
+    total_w = sum(w for _, _, _, w in BADGES) + 11 * (len(BADGES) - 1)
+    w, h = total_w + 2, 34
+    top = 3.0
+    p = open_svg(w, h, "Tech stack badges",
+                 "Animated badges: Vue, React, TypeScript, Python, FastAPI, Node.js, Docker.")
+    p.append("<style>" + css_badges(len(BADGES)) + "</style>")
     badge_x = 0.0
     for i, (label, mark, color, width) in enumerate(BADGES):
         p.append(f'<g class="icon" style="animation-name:pop{i}">')
-        p.append(f'<rect x="{badge_x+0.5:.1f}" y="125.5" width="{width}" height="28" rx="7" fill="{CARD}" stroke="{BORDER}"/>')
-        p.append(f'<rect x="{badge_x+7:.1f}" y="129" width="20" height="20" rx="5" fill="{color}"/>')
+        p.append(f'<rect x="{badge_x+0.5:.1f}" y="{top:.1f}" width="{width}" height="28" rx="7" '
+                 f'fill="{CARD}" stroke="{BORDER}"/>')
+        p.append(f'<rect x="{badge_x+7:.1f}" y="{top+3.5:.1f}" width="20" height="20" rx="5" fill="{color}"/>')
         icon = ICONS.get(label)
         if icon:
             scale = 13.0 / 24.0
             ox = badge_x + 7 + (20 - 13) / 2
-            oy = 129 + (20 - 13) / 2
+            oy = top + 3.5 + (20 - 13) / 2
             p.append(f'<g transform="translate({ox:.2f}, {oy:.2f}) scale({scale:.4f})">'
                      f'<path d="{icon["path"]}" fill="#ffffff"/></g>')
         else:
-            p.append(text(badge_x + 17, 143, mark, 10, "#ffffff", weight=700, anchor="middle"))
-        p.append(text(badge_x + 34, 143.5, label, 11.5))
+            p.append(text(badge_x + 17, top + 18, mark, 10, "#ffffff", weight=700, anchor="middle"))
+        p.append(text(badge_x + 34, top + 18, label, 11.5))
         p.append("</g>")
         badge_x += width + 11
+    p.append("</svg>")
+    return "\n".join(p)
 
-    # ============ CARD 1: Primary Languages (ring) ==========================
-    c1x, c1y, cw, ch = 0.5, 168.0, 391.0, 182.0
-    p.append(f'<rect x="{c1x}" y="{c1y}" width="{cw}" height="{ch}" rx="12" fill="{CARD}" stroke="{BORDER}"/>')
-    p.append(text(18, 195, "Primary Languages", 14, weight=650))
-    p.append(text(373, 195, f"{total_repos} repos", 11, MUTED, anchor="end", mono=True))
-    p.append(text(18, 213, "By repository count", 10, MUTED))
 
-    rx, ry, rr = 95.0, 280.0, 43.0
+# ============================== LANGUAGES ===================================
+def css_languages(ring_specs):
+    r = base_style()
+    r.append(f".ring{{{ANIM_BASE}}}")
+    for i, (dash, start) in enumerate(ring_specs):
+        end = start + 10
+        r.append(f"@keyframes ring{i}{{0%,{start:.4f}%{{stroke-dasharray:0 100}}"
+                 f"{end:.4f}%,96%{{stroke-dasharray:{dash:.4f} {100-dash:.4f}}}"
+                 f"100%{{stroke-dasharray:0 100;opacity:0}}}}")
+    r.append("@media(prefers-reduced-motion:reduce){.ring{animation:none!important;stroke-dasharray:var(--d)!important}}")
+    return "\n".join(r)
+
+
+def build_languages(languages):
+    languages = collections.Counter(languages)
+    total_repos = sum(languages.values())
+    lang_items = languages.most_common()
+    ring_specs = []
+    for _, count in lang_items:
+        pct = 100.0 * count / total_repos
+        ring_specs.append((pct, 8.0 + len(ring_specs) * 3.0))
+
+    w, h = 392, 183
+    desc = "Animated donut chart by repository count: " + ", ".join(f"{n} {c}" for n, c in lang_items)
+    p = open_svg(w, h, "Primary Languages", desc)
+    p.append(f'<defs><radialGradient id="gGlow"><stop offset="0%" stop-color="{ACCENT}" stop-opacity=".55"/>'
+             f'<stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient></defs>')
+    p.append("<style>" + css_languages(ring_specs) + "</style>")
+    p.append(f'<rect x="0.5" y="0.5" width="391" height="182" rx="12" fill="{CARD}" stroke="{BORDER}"/>')
+    p.append(text(18, 27.5, "Primary Languages", 14, weight=650))
+    p.append(text(373, 27.5, f"{total_repos} repos", 11, MUTED, anchor="end", mono=True))
+    p.append(text(18, 45.5, "By repository count", 10, MUTED))
+
+    rx, ry, rr = 95.0, 112.5, 43.0
     p.append(f'<circle cx="{rx}" cy="{ry}" r="{rr+11}" fill="url(#gGlow)" opacity=".35"/>')
     p.append(f'<circle cx="{rx}" cy="{ry}" r="{rr}" fill="none" stroke="{GRID}" stroke-width="14"/>')
     cumulative = 0.0
@@ -286,31 +270,79 @@ def build_svg(languages, per_month, total_commits, active_days):
         p.append(f'<circle class="ring" cx="{rx}" cy="{ry}" r="{rr}" fill="none" stroke="{color}" '
                  f'stroke-width="14" stroke-linecap="butt" pathLength="100" '
                  f'stroke-dasharray="0 100" stroke-dashoffset="{-cumulative:.3f}" '
-                 f'transform="rotate(-90 {rx} {ry})" style="animation-name:ring{i}"/>')
+                 f'transform="rotate(-90 {rx} {ry})" '
+                 f'style="--d:{dash:.4f} {100-dash:.4f};animation-name:ring{i}"/>')
         cumulative += dash
     p.append(text(rx, ry + 5, str(total_repos), 20, weight=700, anchor="middle"))
     p.append(text(rx, ry + 21, "repos", 9, MUTED, anchor="middle"))
     for i, (name, count) in enumerate(lang_items):
-        ly = 239 + i * 23
+        ly = 71.5 + i * 23
         color = LANG_COLORS.get(name, ACCENT2)
         p.append(f'<circle cx="181" cy="{ly-4}" r="3.5" fill="{color}"/>')
         p.append(text(192, ly, name, 11))
         p.append(text(373, ly, count, 11, MUTED, anchor="end"))
-    p.append(text(18, 339, f"{len(lang_items)} labeled · Snapshot {SNAPSHOT}", 9, MUTED))
+    p.append(text(18, 171.5, f"{len(lang_items)} labeled · Snapshot {SNAPSHOT}", 9, MUTED))
+    p.append("</svg>")
+    return "\n".join(p)
 
-    # ============ CARD 2: Public Commit Trend (line + fill) =================
-    p.append(f'<rect x="408.5" y="{c1y}" width="{cw}" height="{ch}" rx="12" fill="{CARD}" stroke="{BORDER}"/>')
-    p.append(text(426, 195, "Public Commit Trend", 14, weight=650))
-    p.append(text(781, 195, f"{total_commits} commits · {active_days} active days", 10, MUTED, anchor="end"))
+
+# ============================== COMMITS TREND ===============================
+def css_commits(path_len):
+    r = base_style()
+    r.append(f".area,.trend,.enddot{{{ANIM_BASE}}}")
+    r.append(f"@keyframes draw{{0%,8%{{stroke-dashoffset:{path_len:.3f}}}"
+             f"26%,96%{{stroke-dashoffset:0}}100%{{stroke-dashoffset:0;opacity:0}}}}")
+    r.append("@keyframes areaFade{0%,8%{opacity:0}26%,96%{opacity:1}100%{opacity:0}}")
+    r.append("@keyframes dotFade{0%,22%{opacity:0}30%,96%{opacity:1}100%{opacity:0}}")
+    r.append("@keyframes pulse{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.4);opacity:1}}")
+    r.append("@keyframes sweep{0%{transform:translateX(-120px)}100%{transform:translateX(420px)}}")
+    r.append(".pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}")
+    r.append(".sweep{animation:sweep 5s linear infinite}")
+    r.append("@media(prefers-reduced-motion:reduce){.area,.trend,.enddot,.pulse,.sweep{animation:none!important}"
+             ".trend{stroke-dashoffset:0!important}.area,.enddot{opacity:1!important}}")
+    return "\n".join(r)
+
+
+def build_commits(per_month, total_commits, active_days):
+    keys_all, months, bar_values = month_series(per_month)
+    peak = max(bar_values) if bar_values else 1
+
+    chart_x, chart_w, top, bottom = 42.0, 330.0, 60.5, 148.5
+    points = []
+    for i, v in enumerate(bar_values):
+        x = chart_x + (i / max(len(bar_values) - 1, 1)) * chart_w
+        y = bottom - (v / peak) * (bottom - top)
+        points.append((x, y))
+    path_len = sum(math.hypot(points[i+1][0]-points[i][0], points[i+1][1]-points[i][1])
+                   for i in range(len(points)-1)) or 1.0
+
     date_from = f"{keys_all[0][:4]}.{keys_all[0][5:]}.01" if keys_all else "—"
     date_to = f"{keys_all[-1][:4]}.{keys_all[-1][5:]}" if keys_all else "—"
-    p.append(text(426, 213, f"{date_from}–{date_to} · Monthly / UTC", 10, MUTED))
+    w, h = 392, 183
+    p = open_svg(w, h, "Public Commit Trend",
+                 f"Animated line chart: {total_commits} commits over {active_days} active days, {date_from} to {date_to}.")
+    p.append(f"""<defs>
+<linearGradient id="gTrend" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="{ACCENT}" stop-opacity=".48"/>
+<stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="gLine" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" stop-color="{ACCENT}"/><stop offset="100%" stop-color="{ACCENT3}"/>
+</linearGradient>
+<radialGradient id="gGlow"><stop offset="0%" stop-color="{ACCENT}" stop-opacity=".55"/><stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient>
+<linearGradient id="gSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="{ACCENT}" stop-opacity="0"/><stop offset="50%" stop-color="{ACCENT}" stop-opacity=".12"/><stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient>
+</defs>""")
+    p.append("<style>" + css_commits(path_len) + "</style>")
+    p.append(f'<rect x="0.5" y="0.5" width="391" height="182" rx="12" fill="{CARD}" stroke="{BORDER}"/>')
+    p.append(text(18, 27.5, "Public Commit Trend", 14, weight=650))
+    p.append(text(373, 27.5, f"{total_commits} commits · {active_days} active days", 10, MUTED, anchor="end"))
+    p.append(text(18, 45.5, f"{date_from}–{date_to} · Monthly / UTC", 10, MUTED))
 
     for step, label in ((0, peak), (1, round(peak/2)), (2, 0)):
         y = top + step * (bottom - top) / 2
         p.append(f'<path d="M{chart_x},{y:.2f} H{chart_x+chart_w:.2f}" stroke="{GRID}" stroke-width="1"/>')
         p.append(text(chart_x - 8, y + 3, label, 8.5, MUTED, anchor="end", mono=True))
-    p.append(f'<rect x="{chart_x}" y="{top}" width="6" height="{bottom-top}" fill="url(#gSweep)" style="animation:sweep 5s linear infinite"/>')
+    p.append(f'<rect class="sweep" x="{chart_x}" y="{top}" width="6" height="{bottom-top}" fill="url(#gSweep)"/>')
 
     if points:
         line = " L".join(f"{x:.2f},{y:.2f}" for x, y in points)
@@ -328,38 +360,82 @@ def build_svg(languages, per_month, total_commits, active_days):
                 continue
             x = chart_x + (i / max(len(bar_values)-1, 1)) * chart_w
             anchor = "start" if i == 0 else "end" if i == len(months)-1 else "middle"
-            p.append(text(x, 331, key[5:], 8.5, MUTED, anchor=anchor, mono=True))
-    p.append(text(426, 339, "Owned public non-fork repos · Default branch · Committer UTC", 8, MUTED))
+            p.append(text(x, 163.5, key[5:], 8.5, MUTED, anchor=anchor, mono=True))
+    p.append(text(18, 171.5, "Owned public non-fork repos · Default branch · Committer UTC", 8, MUTED))
+    p.append("</svg>")
+    return "\n".join(p)
 
-    # ============ CARD 3: Monthly Activity (rising bars) ====================
-    c3y = 364.0
-    p.append(f'<rect x="{c1x}" y="{c3y}" width="{cw}" height="186" rx="12" fill="{CARD}" stroke="{BORDER}"/>')
-    p.append(text(18, 391, "Monthly Activity", 14, weight=650))
-    p.append(text(373, 391, f"{len(months)} months", 11, MUTED, anchor="end", mono=True))
-    p.append(text(18, 409, "Commits per month · UTC", 10, MUTED))
 
-    bx0, bx1, btop, bbottom = 34.0, 375.0, 427.0, 518.0
+# ============================== MONTHLY ACTIVITY ============================
+def css_activity(count):
+    r = base_style()
+    r.append(f".bar{{transform-box:fill-box;transform-origin:center bottom;{ANIM_BASE}}}")
+    for i in range(count):
+        t = 8.0 + i * 1.6
+        r.append(f"@keyframes bar{i}{{0%,{t:.4f}%{{transform:scaleY(0)}}"
+                 f"{t+10:.4f}%,96%{{transform:scaleY(1)}}100%{{transform:scaleY(1);opacity:0}}}}")
+    r.append("@media(prefers-reduced-motion:reduce){.bar{animation:none!important}}")
+    return "\n".join(r)
+
+
+def build_activity(per_month, total_commits):
+    _, months, bar_values = month_series(per_month)
+    bar_peak = max(bar_values) if bar_values else 1
+    bar_count = len(bar_values)
+
+    w, h = 392, 187
+    p = open_svg(w, h, "Monthly Activity",
+                 f"Animated bar chart: commits per month over {len(months)} months, peak {bar_peak}, {total_commits} total.")
+    p.append(f'<defs><linearGradient id="gBar" x1="0" y1="1" x2="0" y2="0">'
+             f'<stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="{ACCENT}"/>'
+             f'</linearGradient></defs>')
+    p.append("<style>" + css_activity(bar_count) + "</style>")
+    p.append(f'<rect x="0.5" y="0.5" width="391" height="186" rx="12" fill="{CARD}" stroke="{BORDER}"/>')
+    p.append(text(18, 27.5, "Monthly Activity", 14, weight=650))
+    p.append(text(373, 27.5, f"{len(months)} months", 11, MUTED, anchor="end", mono=True))
+    p.append(text(18, 45.5, "Commits per month · UTC", 10, MUTED))
+
+    bx0, bx1, btop, bbottom = 34.0, 375.0, 63.5, 154.5
     n = max(len(bar_values), 1)
     slot = (bx1 - bx0) / n
     bw = min(28.0, slot * 0.62)
     for i, v in enumerate(bar_values):
         x = bx0 + i * slot + (slot - bw) / 2
-        h = max(2.0, (v / bar_peak) * (bbottom - btop)) if v else 2.0
-        y = bbottom - h
-        p.append(f'<rect class="bar" x="{x:.2f}" y="{y:.2f}" width="{bw:.2f}" height="{h:.2f}" '
+        height = max(2.0, (v / bar_peak) * (bbottom - btop)) if v else 2.0
+        y = bbottom - height
+        p.append(f'<rect class="bar" x="{x:.2f}" y="{y:.2f}" width="{bw:.2f}" height="{height:.2f}" '
                  f'rx="3" fill="url(#gBar)" style="animation-name:bar{i}"/>')
         if v:
             p.append(text(x + bw/2, y - 5, v, 9, TEXT, anchor="middle", mono=True))
-        p.append(text(x + bw/2, 533, months[i][5:], 8.5, MUTED, anchor="middle", mono=True))
-    p.append(text(18, 545, "Peak " + str(bar_peak) + " commits · " + f"{total_commits} total", 9, MUTED))
+        p.append(text(x + bw/2, 169.5, months[i][5:], 8.5, MUTED, anchor="middle", mono=True))
+    p.append(text(18, 181.5, f"Peak {bar_peak} commits · {total_commits} total", 9, MUTED))
+    p.append("</svg>")
+    return "\n".join(p)
 
-    # ============ CARD 4: Skill Radar (growing polygon) =====================
-    p.append(f'<rect x="408.5" y="{c3y}" width="{cw}" height="186" rx="12" fill="{CARD}" stroke="{BORDER}"/>')
-    p.append(text(426, 391, "Skill Radar", 14, weight=650))
-    p.append(text(781, 391, f"{len(SKILLS)} dimensions", 11, MUTED, anchor="end", mono=True))
-    p.append(text(426, 409, "Self-rated core capabilities", 10, MUTED))
 
-    rcx, rcy, rmax = 604.0, 478.0, 48.0
+# ============================== SKILL RADAR =================================
+def css_radar():
+    r = base_style()
+    r.append(f".radar{{transform-box:fill-box;transform-origin:center;{ANIM_BASE}}}")
+    r.append("@keyframes radarIn{0%,8%{transform:scale(0);opacity:0}"
+             "24%,96%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}")
+    r.append("@media(prefers-reduced-motion:reduce){.radar{animation:none!important}}")
+    return "\n".join(r)
+
+
+def build_radar():
+    w, h = 392, 187
+    p = open_svg(w, h, "Skill Radar", "Animated radar chart: self-rated core capabilities across six dimensions.")
+    p.append(f'<defs><linearGradient id="gRadar" x1="0" y1="0" x2="1" y2="1">'
+             f'<stop offset="0%" stop-color="{ACCENT}" stop-opacity=".58"/>'
+             f'<stop offset="100%" stop-color="{ACCENT3}" stop-opacity=".26"/></linearGradient></defs>')
+    p.append("<style>" + css_radar() + "</style>")
+    p.append(f'<rect x="0.5" y="0.5" width="391" height="186" rx="12" fill="{CARD}" stroke="{BORDER}"/>')
+    p.append(text(18, 27.5, "Skill Radar", 14, weight=650))
+    p.append(text(373, 27.5, f"{len(SKILLS)} dimensions", 11, MUTED, anchor="end", mono=True))
+    p.append(text(18, 45.5, "Self-rated core capabilities", 10, MUTED))
+
+    rcx, rcy, rmax = 196.0, 108.0, 46.0
     for level in (1, 2, 3):
         rad = rmax * level / 3
         pts = " ".join(
@@ -369,7 +445,8 @@ def build_svg(languages, per_month, total_commits, active_days):
         p.append(f'<polygon points="{pts}" fill="none" stroke="{GRID}" stroke-width="1"/>')
     for i in range(6):
         a = math.radians(-90 + i * 60)
-        p.append(f'<line x1="{rcx}" y1="{rcy}" x2="{rcx + rmax*math.cos(a):.2f}" y2="{rcy + rmax*math.sin(a):.2f}" stroke="{GRID}" stroke-width="1"/>')
+        p.append(f'<line x1="{rcx}" y1="{rcy}" x2="{rcx + rmax*math.cos(a):.2f}" y2="{rcy + rmax*math.sin(a):.2f}" '
+                 f'stroke="{GRID}" stroke-width="1"/>')
 
     rpts = []
     for i, (_, val) in enumerate(SKILLS):
@@ -387,22 +464,33 @@ def build_svg(languages, per_month, total_commits, active_days):
     p.append("</g>")
     for i, (label, _) in enumerate(SKILLS):
         a = math.radians(-90 + i * 60)
-        lx = rcx + 66*math.cos(a); ly = rcy + 66*math.sin(a)
+        lx = rcx + 62*math.cos(a); ly = rcy + 62*math.sin(a)
         ca, sa = math.cos(a), math.sin(a)
         anchor = "start" if ca > 0.3 else "end" if ca < -0.3 else "middle"
         dy = 3 if abs(sa) < 0.4 else (9 if sa > 0 else -4)
         p.append(text(lx, ly + dy, label, 9, MUTED, anchor=anchor))
-
     p.append("</svg>")
     return "\n".join(p)
 
 
 def main():
     languages, per_month, total, active = collect()
-    svg = build_svg(languages, per_month, total, active)
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(svg, encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)} ({len(svg)} chars)")
+    outputs = {
+        "header.svg": build_header(),
+        "badges.svg": build_badges(),
+        "languages.svg": build_languages(languages),
+        "commits.svg": build_commits(per_month, total, active),
+        "activity.svg": build_activity(per_month, total),
+        "radar.svg": build_radar(),
+    }
+    OUT_DIR.mkdir(exist_ok=True)
+    old = OUT_DIR / "profile-motion.svg"
+    if old.exists():
+        old.unlink()
+    for name, svg in outputs.items():
+        path = OUT_DIR / name
+        path.write_text(svg, encoding="utf-8")
+        print(f"wrote {path.relative_to(ROOT)} ({len(svg)} chars)")
     print(f"languages: {dict(languages)}")
     print(f"commits: {total} total, {active} active days")
 
