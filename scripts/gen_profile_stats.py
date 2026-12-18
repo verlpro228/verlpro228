@@ -48,8 +48,6 @@ LANG_COLORS = {
     "CSS": "#3b9fe0", "Go": "#2bb5a7", "C++": "#8b7cf0",
 }
 
-TAGLINE = "Frontend → AI Application → AI Full-Stack"
-CHAR_W = 8.4
 BADGES = [
     ("Vue", "V", "#2f9e6f", 64),
     ("React", "R", "#087ea4", 72),
@@ -151,41 +149,6 @@ def month_series(per_month):
                 yr, mo = yr + 1, 1
     values = [int(per_month.get(k, 0)) for k in months]
     return keys_all, months, values
-
-
-# ============================== HEADER ======================================
-def css_header():
-    r = base_style()
-    r.append(f".letter,.cursor{{{ANIM_BASE}}}")
-    for i in range(len(TAGLINE)):
-        t = 3.0 + i * 0.26
-        r.append(f"@keyframes type{i}{{0%,{t-0.1:.4f}%{{opacity:0}}{t:.4f}%,96%{{opacity:1}}100%{{opacity:0}}}}")
-    cx = len(TAGLINE) * CHAR_W
-    r.append("@keyframes cursorMove{"
-             f"0%,2.9%{{transform:translateX(-{cx:.2f}px);opacity:.7;animation-timing-function:steps({len(TAGLINE)},end)}}"
-             "14.5%,16%{transform:translateX(0);opacity:.7}"
-             "18%,22%{opacity:0}24%,28%{opacity:.7}30%,34%{opacity:0}36%,40%{opacity:.7}"
-             "42%,100%{transform:translateX(0);opacity:0}}")
-    r.append("@media(prefers-reduced-motion:reduce){.letter,.cursor{animation:none!important}.cursor{opacity:0}}")
-    return "\n".join(r)
-
-
-def build_header():
-    w, h = 800, 122
-    p = open_svg(w, h, "Velpro — Frontend to AI Full-Stack",
-                 "Animated header: Velpro, tagline Frontend → AI Application → AI Full-Stack, Frontend Engineer and AI application builder lines.")
-    p.append("<style>" + css_header() + "</style>")
-    p.append(text(0, 31, "Velpro", 25, weight=700))
-    p.append(text(798, 29, "velpro.xyz ↗", 12, ACCENT, anchor="end"))
-    for i, ch in enumerate(TAGLINE):
-        p.append(f'<text class="letter" x="{i*CHAR_W:.2f}" y="58" font-size="14" '
-                 f'xml:space="preserve" style="animation-name:type{i}">{esc(ch)}</text>')
-    p.append(f'<rect class="cursor" x="{len(TAGLINE)*CHAR_W:.2f}" y="43" width="2" height="18" '
-             f'fill="{ACCENT}" opacity=".7"/>')
-    p.append(text(0, 86, "Frontend Engineer · Vue 3 / TypeScript / Vite", 12.5))
-    p.append(text(0, 108, "AI application builder · FastAPI / RAG / LangGraph / Milvus", 12.5))
-    p.append("</svg>")
-    return "\n".join(p)
 
 
 # ============================== BADGES ======================================
@@ -481,7 +444,6 @@ def build_radar():
 def main():
     languages, per_month, total, active = collect()
     outputs = {
-        "header.svg": build_header(),
         "badges.svg": build_badges(),
         "languages-card.svg": build_languages(languages),
         "commits-card.svg": build_commits(per_month, total, active),
@@ -489,7 +451,7 @@ def main():
         "radar-card.svg": build_radar(),
     }
     OUT_DIR.mkdir(exist_ok=True)
-    for obsolete in ("profile-motion.svg", "languages.svg", "commits.svg",
+    for obsolete in ("profile-motion.svg", "header.svg", "languages.svg", "commits.svg",
                      "activity.svg", "radar.svg"):
         old = OUT_DIR / obsolete
         if old.exists():
