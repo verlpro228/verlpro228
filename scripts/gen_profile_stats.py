@@ -483,15 +483,17 @@ def main():
     outputs = {
         "header.svg": build_header(),
         "badges.svg": build_badges(),
-        "languages.svg": build_languages(languages),
-        "commits.svg": build_commits(per_month, total, active),
-        "activity.svg": build_activity(per_month, total),
-        "radar.svg": build_radar(),
+        "languages-card.svg": build_languages(languages),
+        "commits-card.svg": build_commits(per_month, total, active),
+        "activity-card.svg": build_activity(per_month, total),
+        "radar-card.svg": build_radar(),
     }
     OUT_DIR.mkdir(exist_ok=True)
-    old = OUT_DIR / "profile-motion.svg"
-    if old.exists():
-        old.unlink()
+    for obsolete in ("profile-motion.svg", "languages.svg", "commits.svg",
+                     "activity.svg", "radar.svg"):
+        old = OUT_DIR / obsolete
+        if old.exists():
+            old.unlink()
     for name, svg in outputs.items():
         path = OUT_DIR / name
         path.write_text(svg, encoding="utf-8")
