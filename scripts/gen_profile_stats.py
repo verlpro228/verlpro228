@@ -30,13 +30,13 @@ SNAPSHOT = datetime.datetime.now(datetime.timezone.utc).strftime("%Y.%m.%d")
 FONT = "Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif"
 MONO = "'DejaVu Sans Mono',Consolas,monospace"
 
-# --- dark palette -----------------------------------------------------------
-BG = "#0b0f19"
-CARD = "#131a26"
-BORDER = "#26334a"
-TEXT = "#e6edf3"
-MUTED = "#8b949e"
-GRID = "#1f2a3d"
+# --- dark palette (aligned with GitHub dark-dimmed surface) -----------------
+BG = "#1c2128"
+CARD = "#2d333b"
+BORDER = "#444c56"
+TEXT = "#adbac7"
+MUTED = "#768390"
+GRID = "#373e47"
 ACCENT = "#38bdf8"
 ACCENT2 = "#818cf8"
 ACCENT3 = "#c084fc"
