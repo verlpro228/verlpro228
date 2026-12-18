@@ -238,7 +238,8 @@ def build_svg(languages, per_month, total_commits, active_days):
     p.append(f'<desc id="dsc">Animated dark profile card with language distribution, commit trend, monthly activity and skill radar. Snapshot {SNAPSHOT}.</desc>')
     p.append(defs)
     p.append("<style>" + css + "</style>")
-    p.append(f'<rect width="800" height="562" fill="{BG}"/>')
+    # No full-canvas background: let the SVG sit transparently on GitHub's
+    # own dark surface so it blends in instead of forming a mismatched block.
 
     # --- header -------------------------------------------------------------
     p.append(text(0, 31, "Velpro", 25, weight=700))
