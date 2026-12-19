@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="408" height="199" viewBox="0 0 408 199" role="img" aria-labelledby="ttl dsc">
 <title id="ttl">Primary Languages</title>
-<desc id="dsc">Animated donut chart by repository count: Vue 4, Python 3, C# 1, JavaScript 1</desc>
+<desc id="dsc">Animated donut chart by repository count: Vue 3, Python 3, C# 1, JavaScript 1, HTML 1</desc>
 <defs><radialGradient id="gGlow"><stop offset="0%" stop-color="#38bdf8" stop-opacity=".55"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs>
 <style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif;fill:#cdd9e5}
 .muted{fill:#8b949e}
 .mono,.letter{font-family:'DejaVu Sans Mono',Consolas,monospace}
 .ring{animation-duration:12s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:linear}
-@keyframes ring0{0%,8.0000%{stroke-dasharray:0 100}18.0000%,96%{stroke-dasharray:44.4444 55.5556}100%{stroke-dasharray:0 100;opacity:0}}
+@keyframes ring0{0%,8.0000%{stroke-dasharray:0 100}18.0000%,96%{stroke-dasharray:33.3333 66.6667}100%{stroke-dasharray:0 100;opacity:0}}
 @keyframes ring1{0%,11.0000%{stroke-dasharray:0 100}21.0000%,96%{stroke-dasharray:33.3333 66.6667}100%{stroke-dasharray:0 100;opacity:0}}
 @keyframes ring2{0%,14.0000%{stroke-dasharray:0 100}24.0000%,96%{stroke-dasharray:11.1111 88.8889}100%{stroke-dasharray:0 100;opacity:0}}
 @keyframes ring3{0%,17.0000%{stroke-dasharray:0 100}27.0000%,96%{stroke-dasharray:11.1111 88.8889}100%{stroke-dasharray:0 100;opacity:0}}
+@keyframes ring4{0%,20.0000%{stroke-dasharray:0 100}30.0000%,96%{stroke-dasharray:11.1111 88.8889}100%{stroke-dasharray:0 100;opacity:0}}
 @media(prefers-reduced-motion:reduce){.ring{animation:none!important;stroke-dasharray:var(--d)!important}}</style>
 <g transform="translate(8,8)">
 <rect x="0.5" y="0.5" width="391" height="182" rx="12" fill="#2d333b" stroke="#444c56"/>
@@ -18,15 +19,16 @@
 <text x="18" y="45.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="10" fill="#8b949e" text-anchor="start">By repository count</text>
 <circle cx="95.0" cy="112.5" r="54.0" fill="url(#gGlow)" opacity=".35"/>
 <circle cx="95.0" cy="112.5" r="43.0" fill="none" stroke="#373e47" stroke-width="14"/>
-<circle class="ring" cx="95.0" cy="112.5" r="43.0" fill="none" stroke="#34d399" stroke-width="14" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-0.000" transform="rotate(-90 95.0 112.5)" style="--d:44.4444 55.5556;animation-name:ring0"/>
-<circle class="ring" cx="95.0" cy="112.5" r="43.0" fill="none" stroke="#4f9cf9" stroke-width="14" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-44.444" transform="rotate(-90 95.0 112.5)" style="--d:33.3333 66.6667;animation-name:ring1"/>
-<circle class="ring" cx="95.0" cy="112.5" r="43.0" fill="none" stroke="#b388ff" stroke-width="14" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-77.778" transform="rotate(-90 95.0 112.5)" style="--d:11.1111 88.8889;animation-name:ring2"/>
-<circle class="ring" cx="95.0" cy="112.5" r="43.0" fill="none" stroke="#facc15" stroke-width="14" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-88.889" transform="rotate(-90 95.0 112.5)" style="--d:11.1111 88.8889;animation-name:ring3"/>
+<circle class="ring" cx="95.0" cy="112.5" r="43.0" fill="none" stroke="#34d399" stroke-width="14" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-0.000" transform="rotate(-90 95.0 112.5)" style="--d:33.3333 66.6667;animation-name:ring0"/>
+<circle class="ring" cx="95.0" cy="112.5" r="43.0" fill="none" stroke="#4f9cf9" stroke-width="14" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-33.333" transform="rotate(-90 95.0 112.5)" style="--d:33.3333 66.6667;animation-name:ring1"/>
+<circle class="ring" cx="95.0" cy="112.5" r="43.0" fill="none" stroke="#b388ff" stroke-width="14" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-66.667" transform="rotate(-90 95.0 112.5)" style="--d:11.1111 88.8889;animation-name:ring2"/>
+<circle class="ring" cx="95.0" cy="112.5" r="43.0" fill="none" stroke="#facc15" stroke-width="14" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-77.778" transform="rotate(-90 95.0 112.5)" style="--d:11.1111 88.8889;animation-name:ring3"/>
+<circle class="ring" cx="95.0" cy="112.5" r="43.0" fill="none" stroke="#e06c4e" stroke-width="14" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-88.889" transform="rotate(-90 95.0 112.5)" style="--d:11.1111 88.8889;animation-name:ring4"/>
 <text x="95.0" y="117.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#cdd9e5" font-weight="700" text-anchor="middle">9</text>
 <text x="95.0" y="133.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="middle">repos</text>
 <circle cx="181" cy="67.5" r="3.5" fill="#34d399"/>
 <text x="192" y="71.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="11" fill="#cdd9e5" text-anchor="start">Vue</text>
-<text x="373" y="71.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">4</text>
+<text x="373" y="71.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">3</text>
 <circle cx="181" cy="90.5" r="3.5" fill="#4f9cf9"/>
 <text x="192" y="94.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="11" fill="#cdd9e5" text-anchor="start">Python</text>
 <text x="373" y="94.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">3</text>
@@ -36,5 +38,8 @@
 <circle cx="181" cy="136.5" r="3.5" fill="#facc15"/>
 <text x="192" y="140.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="11" fill="#cdd9e5" text-anchor="start">JavaScript</text>
 <text x="373" y="140.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">1</text>
-<text x="18" y="171.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="start">4 labeled · Snapshot 2026.12.18</text>
+<circle cx="181" cy="159.5" r="3.5" fill="#e06c4e"/>
+<text x="192" y="163.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="11" fill="#cdd9e5" text-anchor="start">HTML</text>
+<text x="373" y="163.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">1</text>
+<text x="18" y="171.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="start">5 labeled · Snapshot 2026.12.19</text>
 </g></svg>

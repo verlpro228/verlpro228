@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="408" height="203" viewBox="0 0 408 203" role="img" aria-labelledby="ttl dsc">
 <title id="ttl">Monthly Activity</title>
-<desc id="dsc">Animated bar chart: commits per month over 9 months, peak 49, 180 total.</desc>
+<desc id="dsc">Animated bar chart: commits per month over 9 months, peak 49, 193 total.</desc>
 <defs><linearGradient id="gBar" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
 <style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif;fill:#cdd9e5}
 .muted{fill:#8b949e}
@@ -43,8 +43,8 @@
 <rect class="bar" x="306.42" y="121.07" width="23.49" height="33.43" rx="3" fill="url(#gBar)" style="animation-name:bar7"/>
 <text x="318.1666666666666" y="116.07142857142857" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">18</text>
 <text x="318.1666666666666" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">11</text>
-<rect class="bar" x="344.31" y="87.64" width="23.49" height="66.86" rx="3" fill="url(#gBar)" style="animation-name:bar8"/>
-<text x="356.0555555555555" y="82.64285714285714" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">36</text>
+<rect class="bar" x="344.31" y="63.50" width="23.49" height="91.00" rx="3" fill="url(#gBar)" style="animation-name:bar8"/>
+<text x="356.0555555555555" y="58.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">49</text>
 <text x="356.0555555555555" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">12</text>
-<text x="18" y="181.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="start">Peak 49 commits · 180 total</text>
+<text x="18" y="181.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="start">Peak 49 commits · 193 total</text>
 </g></svg>
