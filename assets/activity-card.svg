@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="408" height="203" viewBox="0 0 408 203" role="img" aria-labelledby="ttl dsc">
 <title id="ttl">Monthly Activity</title>
-<desc id="dsc">Animated bar chart: commits per month over 9 months, peak 67, 211 total.</desc>
+<desc id="dsc">Animated bar chart: commits per month over 9 months, peak 68, 212 total.</desc>
 <defs><linearGradient id="gBar" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
 <style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif;fill:#cdd9e5}
 .muted{fill:#8b949e}
@@ -21,11 +21,11 @@
 <text x="18" y="27.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="14" fill="#cdd9e5" font-weight="650" text-anchor="start">Monthly Activity</text>
 <text x="373" y="27.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="11" fill="#8b949e" text-anchor="end">9 months</text>
 <text x="18" y="45.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="10" fill="#8b949e" text-anchor="start">Commits per month · UTC</text>
-<rect class="bar" x="41.20" y="123.26" width="23.49" height="31.24" rx="3" fill="url(#gBar)" style="animation-name:bar0"/>
-<text x="52.94444444444444" y="118.26119402985074" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">23</text>
+<rect class="bar" x="41.20" y="123.72" width="23.49" height="30.78" rx="3" fill="url(#gBar)" style="animation-name:bar0"/>
+<text x="52.94444444444444" y="118.72058823529412" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">23</text>
 <text x="52.94444444444444" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">04</text>
-<rect class="bar" x="79.09" y="135.49" width="23.49" height="19.01" rx="3" fill="url(#gBar)" style="animation-name:bar1"/>
-<text x="90.83333333333333" y="130.48507462686567" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">14</text>
+<rect class="bar" x="79.09" y="135.76" width="23.49" height="18.74" rx="3" fill="url(#gBar)" style="animation-name:bar1"/>
+<text x="90.83333333333333" y="130.76470588235293" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">14</text>
 <text x="90.83333333333333" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">05</text>
 <rect class="bar" x="116.98" y="152.50" width="23.49" height="2.00" rx="3" fill="url(#gBar)" style="animation-name:bar2"/>
 <text x="128.72222222222223" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">06</text>
@@ -34,17 +34,17 @@
 <text x="166.6111111111111" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">07</text>
 <rect class="bar" x="192.75" y="152.50" width="23.49" height="2.00" rx="3" fill="url(#gBar)" style="animation-name:bar4"/>
 <text x="204.5" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">08</text>
-<rect class="bar" x="230.64" y="87.95" width="23.49" height="66.55" rx="3" fill="url(#gBar)" style="animation-name:bar5"/>
-<text x="242.38888888888886" y="82.94776119402985" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">49</text>
+<rect class="bar" x="230.64" y="88.93" width="23.49" height="65.57" rx="3" fill="url(#gBar)" style="animation-name:bar5"/>
+<text x="242.38888888888886" y="83.92647058823529" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">49</text>
 <text x="242.38888888888886" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">09</text>
-<rect class="bar" x="268.53" y="101.53" width="23.49" height="52.97" rx="3" fill="url(#gBar)" style="animation-name:bar6"/>
-<text x="280.27777777777777" y="96.52985074626866" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">39</text>
+<rect class="bar" x="268.53" y="102.31" width="23.49" height="52.19" rx="3" fill="url(#gBar)" style="animation-name:bar6"/>
+<text x="280.27777777777777" y="97.30882352941177" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">39</text>
 <text x="280.27777777777777" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">10</text>
-<rect class="bar" x="306.42" y="130.05" width="23.49" height="24.45" rx="3" fill="url(#gBar)" style="animation-name:bar7"/>
-<text x="318.1666666666666" y="125.05223880597015" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">18</text>
+<rect class="bar" x="306.42" y="130.41" width="23.49" height="24.09" rx="3" fill="url(#gBar)" style="animation-name:bar7"/>
+<text x="318.1666666666666" y="125.41176470588235" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">18</text>
 <text x="318.1666666666666" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">11</text>
 <rect class="bar" x="344.31" y="63.50" width="23.49" height="91.00" rx="3" fill="url(#gBar)" style="animation-name:bar8"/>
-<text x="356.0555555555555" y="58.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">67</text>
+<text x="356.0555555555555" y="58.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="9" fill="#cdd9e5" text-anchor="middle">68</text>
 <text x="356.0555555555555" y="169.5" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="8.5" fill="#8b949e" text-anchor="middle">12</text>
-<text x="18" y="181.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="start">Peak 67 commits · 211 total</text>
+<text x="18" y="181.5" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',Arial,sans-serif" font-size="9" fill="#8b949e" text-anchor="start">Peak 68 commits · 212 total</text>
 </g></svg>
